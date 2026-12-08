@@ -3,12 +3,6 @@ USE Ventas_Tech_DB
 
 -- CONSULTA 1: VISTA BASE DEL PROYECTO (INNER JOIN)
 -- Propósito: unir las 4 tablas en una vista única por venta, fuente de datos para Power BI.
-SELECT
-    v.id_venta,
-    c.nombre,
-    v.cantidad
-FROM ventas v
-INNER JOIN clientes c ON v.id_cliente = c.id_cliente;
 
 SELECT 
 v.fecha_venta,
@@ -22,7 +16,7 @@ v.cantidad * v.precio_unitario AS total_venta
 FROM ventas v
 INNER JOIN clientes c     ON v.id_cliente = c.id_cliente
 INNER JOIN productos p ON v.id_producto = p.id_producto
-INNER JOIN categorias cat ON p.id_categoria = cat.id_categoria
+INNER JOIN categorias cat ON p.id_categoria = cat.id_categoria;
 
 -- CONSULTA 2:  Clientes sin ventas
 -- Propósito: identificar clientes registrados que nunca compraron (para el área de CRM).
